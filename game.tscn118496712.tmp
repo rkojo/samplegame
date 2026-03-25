@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://elst0xn32iil"]
+
+[ext_resource type="PackedScene" uid="uid://cdi4l6x5dqcie" path="res://scene/characterciricl.tscn" id="1_80nbo"]
+[ext_resource type="Script" uid="uid://cloxks2h64gaa" path="res://scene/characterciricl.gd" id="2_e2o6t"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_e2o6t"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_e2o6t"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_feb5d"]
+distance = -13.0173645
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_fc0e3"]
+normal = Vector2(1, 0)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_7jktm"]
+normal = Vector2(0, 1)
+distance = -4.0
+
+[node name="game" type="Node2D" unique_id=1060700081]
+position = Vector2(0, -458)
+
+[node name="Characterciricl" parent="." unique_id=1270014425 instance=ExtResource("1_80nbo")]
+script = ExtResource("2_e2o6t")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1659655209]
+
+[node name="Label" type="Label" parent="Camera2D" unique_id=1293006198]
+unique_name_in_owner = true
+offset_left = 184.0
+offset_top = -435.0
+offset_right = 224.0
+offset_bottom = -412.0
+label_settings = SubResource("LabelSettings_e2o6t")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1755952559]
+position = Vector2(0, 478)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1489686595]
+position = Vector2(1, 1)
+shape = SubResource("WorldBoundaryShape2D_e2o6t")
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="." unique_id=700951927]
+position = Vector2(-97, 2)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2" unique_id=974104420]
+position = Vector2(352, 40)
+rotation = 4.712389
+shape = SubResource("WorldBoundaryShape2D_feb5d")
+
+[node name="StaticBody2D3" type="StaticBody2D" parent="." unique_id=1762712222]
+position = Vector2(-361, 20)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D3" unique_id=395205350]
+position = Vector2(90, 14)
+shape = SubResource("WorldBoundaryShape2D_fc0e3")
+
+[node name="StaticBody2D4" type="StaticBody2D" parent="." unique_id=1854074521]
+position = Vector2(3, -475)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D4" unique_id=1928153260]
+shape = SubResource("WorldBoundaryShape2D_7jktm")

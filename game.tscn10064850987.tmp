@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://elst0xn32iil"]
+
+[ext_resource type="PackedScene" uid="uid://cdi4l6x5dqcie" path="res://scene/characterciricl.tscn" id="1_80nbo"]
+[ext_resource type="Script" uid="uid://cloxks2h64gaa" path="res://scene/characterciricl.gd" id="2_e2o6t"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_e2o6t"]
+distance = -11.328696
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_feb5d"]
+distance = -13.0173645
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_fc0e3"]
+normal = Vector2(0.017884456, -0.9998401)
+distance = -209.00221
+
+[node name="game" type="Node2D" unique_id=1060700081]
+position = Vector2(0, -458)
+
+[node name="Characterciricl" parent="." unique_id=1270014425 instance=ExtResource("1_80nbo")]
+position = Vector2(0, 388)
+script = ExtResource("2_e2o6t")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1659655209]
+scale = Vector2(0.385, 0.9)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1755952559]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1710640312]
+position = Vector2(0, 445)
+shape = SubResource("WorldBoundaryShape2D_e2o6t")
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="." unique_id=700951927]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2" unique_id=974104420]
+position = Vector2(192.99998, 40)
+rotation = 4.712389
+shape = SubResource("WorldBoundaryShape2D_feb5d")
+
+[node name="StaticBody2D3" type="StaticBody2D" parent="." unique_id=1762712222]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D3" unique_id=2051968512]
+position = Vector2(2, 0)
+rotation = 1.5496144
+shape = SubResource("WorldBoundaryShape2D_fc0e3")
