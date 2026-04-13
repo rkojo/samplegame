@@ -17,39 +17,50 @@ normal = Vector2(1, 0)
 normal = Vector2(0, 1)
 distance = -4.0
 
-[node name="game" type="Node2D" unique_id=1060700081]
+[node name="Standard" type="Node2D" unique_id=1060700081]
 
 [node name="Node2D" type="Node2D" parent="." unique_id=1351993475]
 position = Vector2(0, -458)
 
 [node name="Characterciricl" parent="Node2D" unique_id=1270014425 instance=ExtResource("1_80nbo")]
+unique_name_in_owner = true
+position = Vector2(0, 312)
 script = ExtResource("2_e2o6t")
+
+[node name="AnimatedSprite2D" parent="Node2D/Characterciricl" index="1" unique_id=812367917]
+frame = 0
+frame_progress = 0.0
 
 [node name="Camera2D" type="Camera2D" parent="Node2D" unique_id=1659655209]
 
+[node name="Label4" type="Label" parent="Node2D/Camera2D" unique_id=411236918]
+offset_left = -35.0
+offset_top = -468.0
+offset_right = 36.0
+offset_bottom = -445.0
+text = "Standard"
+
 [node name="Label" type="Label" parent="Node2D/Camera2D" unique_id=1293006198]
 unique_name_in_owner = true
-offset_left = 184.0
-offset_top = -435.0
-offset_right = 224.0
-offset_bottom = -412.0
+offset_left = 219.0
+offset_top = -468.0
+offset_right = 259.0
+offset_bottom = -445.0
 label_settings = SubResource("LabelSettings_e2o6t")
-metadata/_edit_use_anchors_ = true
 
 [node name="Label2" type="Label" parent="Node2D/Camera2D" unique_id=1636210040]
 unique_name_in_owner = true
-offset_left = 154.0
-offset_top = -463.0
-offset_right = 194.0
-offset_bottom = -440.0
-metadata/_edit_use_anchors_ = true
+offset_left = 81.0
+offset_top = -467.0
+offset_right = 121.0
+offset_bottom = -444.0
 
 [node name="Label3" type="Label" parent="Node2D/Camera2D" unique_id=2050916817]
 unique_name_in_owner = true
-offset_left = -236.0
-offset_top = -458.0
-offset_right = -196.0
-offset_bottom = -435.0
+offset_left = -186.0
+offset_top = -467.0
+offset_right = -146.0
+offset_bottom = -444.0
 
 [node name="StaticBody2D" type="StaticBody2D" parent="Node2D" unique_id=1755952559]
 position = Vector2(0, 478)
@@ -78,3 +89,16 @@ position = Vector2(3, -475)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D/StaticBody2D4" unique_id=1928153260]
 shape = SubResource("WorldBoundaryShape2D_7jktm")
+
+[node name="Button" type="Button" parent="." unique_id=1795016242]
+unique_name_in_owner = true
+offset_left = -263.0
+offset_top = -929.0
+offset_right = -188.0
+offset_bottom = -898.0
+text = "Back"
+
+[connection signal="hidden" from="Button" to="Node2D/Characterciricl" method="_on_button_hidden"]
+[connection signal="pressed" from="Button" to="Node2D/Characterciricl" method="_on_button_pressed"]
+
+[editable path="Node2D/Characterciricl"]

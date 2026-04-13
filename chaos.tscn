@@ -1,0 +1,95 @@
+[gd_scene format=3 uid="uid://buayb7rxc3nxi"]
+
+[ext_resource type="PackedScene" uid="uid://cdi4l6x5dqcie" path="res://scene/characterciricl.tscn" id="1_nju41"]
+[ext_resource type="Script" uid="uid://cloxks2h64gaa" path="res://scene/characterciricl.gd" id="2_01lcm"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_nju41"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_01lcm"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_a1ex5"]
+distance = -13.0173645
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_rhfnb"]
+normal = Vector2(1, 0)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_2bauw"]
+normal = Vector2(0, 1)
+distance = -4.0
+
+[node name="Chaos" type="Node2D" unique_id=1868031519]
+
+[node name="Node2D" type="Node2D" parent="." unique_id=2128529878]
+position = Vector2(0, -458)
+
+[node name="Characterciricl" parent="Node2D" unique_id=1270014425 instance=ExtResource("1_nju41")]
+script = ExtResource("2_01lcm")
+
+[node name="Camera2D" type="Camera2D" parent="Node2D" unique_id=1497077130]
+
+[node name="Label" type="Label" parent="Node2D/Camera2D" unique_id=1098290154]
+unique_name_in_owner = true
+offset_left = 219.0
+offset_top = -468.0
+offset_right = 259.0
+offset_bottom = -445.0
+label_settings = SubResource("LabelSettings_nju41")
+
+[node name="Label2" type="Label" parent="Node2D/Camera2D" unique_id=1634521717]
+unique_name_in_owner = true
+offset_left = 81.0
+offset_top = -467.0
+offset_right = 121.0
+offset_bottom = -444.0
+
+[node name="Label3" type="Label" parent="Node2D/Camera2D" unique_id=1527435347]
+unique_name_in_owner = true
+offset_left = -186.0
+offset_top = -467.0
+offset_right = -146.0
+offset_bottom = -444.0
+
+[node name="Label4" type="Label" parent="Node2D/Camera2D" unique_id=729836434]
+offset_left = -23.0
+offset_top = -464.0
+offset_right = 25.0
+offset_bottom = -441.0
+text = "Chaos"
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Node2D" unique_id=1578941361]
+position = Vector2(0, 478)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D/StaticBody2D" unique_id=1247676272]
+position = Vector2(1, 1)
+shape = SubResource("WorldBoundaryShape2D_01lcm")
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="Node2D" unique_id=1757076918]
+position = Vector2(-97, 2)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D/StaticBody2D2" unique_id=1978435747]
+position = Vector2(352, 40)
+rotation = 4.712389
+shape = SubResource("WorldBoundaryShape2D_a1ex5")
+
+[node name="StaticBody2D3" type="StaticBody2D" parent="Node2D" unique_id=1648946667]
+position = Vector2(-361, 20)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D/StaticBody2D3" unique_id=587201495]
+position = Vector2(90, 14)
+shape = SubResource("WorldBoundaryShape2D_rhfnb")
+
+[node name="StaticBody2D4" type="StaticBody2D" parent="Node2D" unique_id=1620648233]
+position = Vector2(3, -475)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D/StaticBody2D4" unique_id=1993822069]
+shape = SubResource("WorldBoundaryShape2D_2bauw")
+
+[node name="Button" type="Button" parent="." unique_id=1025909418]
+unique_name_in_owner = true
+offset_left = -263.0
+offset_top = -929.0
+offset_right = -188.0
+offset_bottom = -898.0
+text = "Back"
+
+[connection signal="pressed" from="Button" to="Node2D/Characterciricl" method="_on_button_pressed"]
